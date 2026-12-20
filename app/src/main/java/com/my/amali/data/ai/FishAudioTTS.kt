@@ -58,7 +58,7 @@ class FishAudioTTS : TextToSpeechEngine {
         // незачем. На новой модели (drama-3-preview) ответ приходит за ~1 с,
         // поэтому 15 с — очень щедрый потолок: он нужен только на случай,
         // если сервис начал отвечать, но замолчал посреди фразы.
-        .readTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(60, TimeUnit.SECONDS)
         .writeTimeout(15, TimeUnit.SECONDS)
         .build()
 
@@ -101,7 +101,10 @@ class FishAudioTTS : TextToSpeechEngine {
             put("format", "pcm")
             put("sample_rate", SAMPLE_RATE)
             put("normalize", true)
-            put("latency", "low")
+            // Fish Audio S3 Pro Free: latency параметр передавать нельзя.
+            if (model != "s3-pro-free") {
+                put("latency", "low")
+            }
             put("prosody", JSONObject().apply {
                 put("speed", options.speechRate.coerceIn(0.5f, 2f).toDouble())
                 put("volume", 1)
