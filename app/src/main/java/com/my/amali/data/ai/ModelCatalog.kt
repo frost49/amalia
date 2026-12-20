@@ -186,9 +186,9 @@ object ModelCatalog {
             note = "Предыдущее поколение S2: надёжно и предсказуемо",
         ),
         ModelOption(
-            id = "s2.1-pro-free",
-            title = "S2.1 Pro (free)",
-            note = "Основная: бесплатный тариф, встаёт в общую очередь, есть паузы",
+            id = "s3-pro-free",
+            title = "S3 Pro (free)",
+            note = "Бесплатная модель S3 Pro для тестирования; Fair Use, скорость не гарантируется",
             recommended = true,
         ),
         ModelOption(
